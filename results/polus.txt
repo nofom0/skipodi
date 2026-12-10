@@ -1,0 +1,87 @@
+# Результаты для таблиц 1–3: Polus, узел polus-c4, tables.lsf, 2026-10-19
+# (пятый прогон, poisson_mpi.cpp с исправленными zr_loc и общим буфером).
+# MPI на 32 процессах — mpi32.lsf, узлы c4 + c2.
+# Разделы: seq, omp, mpi, hyb. Каждый запуск трижды, в таблицу — минимум.
+[seq]
+threads=1 M=400 N=600 iters=1115 time=2.3343 normE=1.1426290814 normC=0.9999996817
+threads=1 M=400 N=600 iters=1115 time=2.3217 normE=1.1426290814 normC=0.9999996817
+threads=1 M=400 N=600 iters=1115 time=2.3218 normE=1.1426290814 normC=0.9999996817
+threads=1 M=800 N=1200 iters=2152 time=18.4817 normE=1.1447851887 normC=0.9999999992
+threads=1 M=800 N=1200 iters=2152 time=18.4926 normE=1.1447851887 normC=0.9999999992
+threads=1 M=800 N=1200 iters=2152 time=18.3473 normE=1.1447851887 normC=0.9999999992
+[omp]
+threads=2 M=400 N=600 iters=1115 time=1.0996 normE=1.1426290814 normC=0.9999996817
+threads=2 M=400 N=600 iters=1115 time=1.1015 normE=1.1426290814 normC=0.9999996817
+threads=2 M=400 N=600 iters=1115 time=1.1030 normE=1.1426290814 normC=0.9999996817
+threads=4 M=400 N=600 iters=1115 time=0.5574 normE=1.1426290814 normC=0.9999996817
+threads=4 M=400 N=600 iters=1115 time=0.5579 normE=1.1426290814 normC=0.9999996817
+threads=4 M=400 N=600 iters=1115 time=0.5576 normE=1.1426290814 normC=0.9999996817
+threads=8 M=400 N=600 iters=1115 time=0.3084 normE=1.1426290814 normC=0.9999996817
+threads=8 M=400 N=600 iters=1115 time=0.3070 normE=1.1426290814 normC=0.9999996817
+threads=8 M=400 N=600 iters=1115 time=0.3081 normE=1.1426290814 normC=0.9999996817
+threads=16 M=400 N=600 iters=1115 time=0.4316 normE=1.1426290814 normC=0.9999996817
+threads=16 M=400 N=600 iters=1115 time=0.3638 normE=1.1426290814 normC=0.9999996817
+threads=16 M=400 N=600 iters=1115 time=0.2902 normE=1.1426290814 normC=0.9999996817
+threads=4 M=800 N=1200 iters=2152 time=4.3661 normE=1.1447851887 normC=0.9999999992
+threads=4 M=800 N=1200 iters=2152 time=4.3661 normE=1.1447851887 normC=0.9999999992
+threads=4 M=800 N=1200 iters=2152 time=4.3592 normE=1.1447851887 normC=0.9999999992
+threads=8 M=800 N=1200 iters=2152 time=2.2463 normE=1.1447851887 normC=0.9999999992
+threads=8 M=800 N=1200 iters=2152 time=2.2788 normE=1.1447851887 normC=0.9999999992
+threads=8 M=800 N=1200 iters=2152 time=2.2852 normE=1.1447851887 normC=0.9999999992
+threads=16 M=800 N=1200 iters=2152 time=1.9672 normE=1.1447851887 normC=0.9999999992
+threads=16 M=800 N=1200 iters=2152 time=1.9243 normE=1.1447851887 normC=0.9999999992
+threads=16 M=800 N=1200 iters=2152 time=1.9498 normE=1.1447851887 normC=0.9999999992
+threads=32 M=800 N=1200 iters=2152 time=1.9394 normE=1.1447851887 normC=0.9999999992
+threads=32 M=800 N=1200 iters=2152 time=1.9465 normE=1.1447851887 normC=0.9999999992
+threads=32 M=800 N=1200 iters=2152 time=1.9754 normE=1.1447851887 normC=0.9999999992
+[mpi]
+procs=2 (1x2) threads=1 M=400 N=600 iters=1115 time=1.0988 normE=1.1426290814 normC=0.9999996817
+procs=2 (1x2) threads=1 M=400 N=600 iters=1115 time=1.0942 normE=1.1426290814 normC=0.9999996817
+procs=2 (1x2) threads=1 M=400 N=600 iters=1115 time=1.0958 normE=1.1426290814 normC=0.9999996817
+procs=4 (2x2) threads=1 M=400 N=600 iters=1115 time=0.5541 normE=1.1426290814 normC=0.9999996817
+procs=4 (2x2) threads=1 M=400 N=600 iters=1115 time=0.5536 normE=1.1426290814 normC=0.9999996817
+procs=4 (2x2) threads=1 M=400 N=600 iters=1115 time=0.5533 normE=1.1426290814 normC=0.9999996817
+procs=8 (2x4) threads=1 M=400 N=600 iters=1115 time=0.2957 normE=1.1426290814 normC=0.9999996817
+procs=8 (2x4) threads=1 M=400 N=600 iters=1115 time=0.2953 normE=1.1426290814 normC=0.9999996817
+procs=8 (2x4) threads=1 M=400 N=600 iters=1115 time=0.2945 normE=1.1426290814 normC=0.9999996817
+procs=16 (4x4) threads=1 M=400 N=600 iters=1115 time=0.1663 normE=1.1426290814 normC=0.9999996817
+procs=16 (4x4) threads=1 M=400 N=600 iters=1115 time=0.1635 normE=1.1426290814 normC=0.9999996817
+procs=16 (4x4) threads=1 M=400 N=600 iters=1115 time=0.1618 normE=1.1426290814 normC=0.9999996817
+procs=4 (2x2) threads=1 M=800 N=1200 iters=2152 time=4.2738 normE=1.1447851887 normC=0.9999999992
+procs=4 (2x2) threads=1 M=800 N=1200 iters=2152 time=4.2757 normE=1.1447851887 normC=0.9999999992
+procs=4 (2x2) threads=1 M=800 N=1200 iters=2152 time=4.2775 normE=1.1447851887 normC=0.9999999992
+procs=8 (2x4) threads=1 M=800 N=1200 iters=2152 time=2.1613 normE=1.1447851887 normC=0.9999999992
+procs=8 (2x4) threads=1 M=800 N=1200 iters=2152 time=2.1702 normE=1.1447851887 normC=0.9999999992
+procs=8 (2x4) threads=1 M=800 N=1200 iters=2152 time=2.2058 normE=1.1447851887 normC=0.9999999992
+procs=16 (4x4) threads=1 M=800 N=1200 iters=2152 time=1.1375 normE=1.1447851887 normC=0.9999999992
+procs=16 (4x4) threads=1 M=800 N=1200 iters=2152 time=1.1456 normE=1.1447851887 normC=0.9999999992
+procs=16 (4x4) threads=1 M=800 N=1200 iters=2152 time=1.1343 normE=1.1447851887 normC=0.9999999992
+# mpi32.lsf, узлы c4 + c2 по 16 процессов, 2026-10-21
+procs=32 (4x8) threads=1 M=800 N=1200 iters=2152 time=0.9558 normE=1.1447851887 normC=0.9999999992
+procs=32 (4x8) threads=1 M=800 N=1200 iters=2152 time=0.9538 normE=1.1447851887 normC=0.9999999992
+procs=32 (4x8) threads=1 M=800 N=1200 iters=2152 time=0.9527 normE=1.1447851887 normC=0.9999999992
+[hyb]
+procs=2 (1x2) threads=1 M=400 N=600 iters=1115 time=1.1027 normE=1.1426290814 normC=0.9999996817
+procs=2 (1x2) threads=1 M=400 N=600 iters=1115 time=1.1054 normE=1.1426290814 normC=0.9999996817
+procs=2 (1x2) threads=1 M=400 N=600 iters=1115 time=1.1022 normE=1.1426290814 normC=0.9999996817
+procs=2 (1x2) threads=2 M=400 N=600 iters=1115 time=0.5647 normE=1.1426290814 normC=0.9999996817
+procs=2 (1x2) threads=2 M=400 N=600 iters=1115 time=0.5644 normE=1.1426290814 normC=0.9999996817
+procs=2 (1x2) threads=2 M=400 N=600 iters=1115 time=0.5652 normE=1.1426290814 normC=0.9999996817
+procs=2 (1x2) threads=4 M=400 N=600 iters=1115 time=0.3911 normE=1.1426290814 normC=0.9999996817
+procs=2 (1x2) threads=4 M=400 N=600 iters=1115 time=0.3031 normE=1.1426290814 normC=0.9999996817
+procs=2 (1x2) threads=4 M=400 N=600 iters=1115 time=0.3051 normE=1.1426290814 normC=0.9999996817
+procs=2 (1x2) threads=8 M=400 N=600 iters=1115 time=0.2566 normE=1.1426290814 normC=0.9999996817
+procs=2 (1x2) threads=8 M=400 N=600 iters=1115 time=0.1827 normE=1.1426290814 normC=0.9999996817
+procs=2 (1x2) threads=8 M=400 N=600 iters=1115 time=0.2011 normE=1.1426290814 normC=0.9999996817
+procs=4 (2x2) threads=1 M=800 N=1200 iters=2152 time=4.2958 normE=1.1447851887 normC=0.9999999992
+procs=4 (2x2) threads=1 M=800 N=1200 iters=2152 time=4.2964 normE=1.1447851887 normC=0.9999999992
+procs=4 (2x2) threads=1 M=800 N=1200 iters=2152 time=4.3058 normE=1.1447851887 normC=0.9999999992
+procs=4 (2x2) threads=2 M=800 N=1200 iters=2152 time=2.4530 normE=1.1447851887 normC=0.9999999992
+procs=4 (2x2) threads=2 M=800 N=1200 iters=2152 time=2.2310 normE=1.1447851887 normC=0.9999999992
+procs=4 (2x2) threads=2 M=800 N=1200 iters=2152 time=2.3327 normE=1.1447851887 normC=0.9999999992
+procs=4 (2x2) threads=4 M=800 N=1200 iters=2152 time=1.5187 normE=1.1447851887 normC=0.9999999992
+procs=4 (2x2) threads=4 M=800 N=1200 iters=2152 time=1.2580 normE=1.1447851887 normC=0.9999999992
+procs=4 (2x2) threads=4 M=800 N=1200 iters=2152 time=1.1575 normE=1.1447851887 normC=0.9999999992
+procs=4 (2x2) threads=8 M=800 N=1200 iters=2152 time=1.2990 normE=1.1447851887 normC=0.9999999992
+procs=4 (2x2) threads=8 M=800 N=1200 iters=2152 time=1.1788 normE=1.1447851887 normC=0.9999999992
+procs=4 (2x2) threads=8 M=800 N=1200 iters=2152 time=1.6316 normE=1.1447851887 normC=0.9999999992

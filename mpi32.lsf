@@ -1,0 +1,22 @@
+#!/bin/bash
+# MPI на 32 процессах (таблица 2, 800x1200). На узле Polus 20 слотов,
+# поэтому два узла по 16 процессов: c4 (самый быстрый, на нём остальные
+# таблицы) и c2 (seq 400x600: 3.82 с против 2.34 на c4; c3 ещё медленнее — 4.52).
+# Как в tables.lsf: каждый процесс на своём ядре, запуск трижды,
+# в таблицу — наименьшее время.
+#   bsub < mpi32.lsf
+# Результат: grep -h '^procs=' mpi32.*.out
+#BSUB -J mpi32
+#BSUB -n 32
+#BSUB -R "span[ptile=16]"
+#BSUB -m "polus-c2-ib.bmc.hpc.cs.msu.ru polus-c4-ib.bmc.hpc.cs.msu.ru"
+#BSUB -W 00:10
+#BSUB -o mpi32.%J.out
+#BSUB -e mpi32.%J.err
+
+source /polusfs/setenv/setup.SMPI || exit 1
+set -e
+
+for r in 1 2 3; do
+    OMP_NUM_THREADS=1 mpiexec --map-by socket:PE=1 --bind-to core ./poisson_mpi 800 1200
+done

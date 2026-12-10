@@ -1,0 +1,26 @@
+#!/bin/bash
+#BSUB -J checks
+#BSUB -n 16
+#BSUB -R "span[hosts=1]"
+#BSUB -W 00:05
+#BSUB -o checks.%J.out
+#BSUB -e checks.%J.err
+
+source /polusfs/setenv/setup.SMPI || exit 1
+set -e
+
+for n in 20 40 80; do
+    ./poisson_seq "$n" "$n"
+done
+for t in 1 4 16; do
+    OMP_NUM_THREADS=$t ./poisson_omp 80 80
+done
+for p in 1 2 4; do
+    OMP_NUM_THREADS=1 mpiexec -n "$p" --map-by socket:PE=1 --bind-to core ./poisson_mpi 80 80
+done
+for p in 1 2; do
+    OMP_NUM_THREADS=4 mpiexec -n "$p" --map-by socket:PE=4 --bind-to core ./poisson_hyb 80 80
+done
+
+# Отдельный расчёт для рисунка на самой большой сетке.
+./poisson_seq 800 1200 1e-8 "sol.${LSB_JOBID:?}.txt"

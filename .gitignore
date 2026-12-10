@@ -1,0 +1,12 @@
+__pycache__/
+*.aux
+*.log
+*.out
+*.err
+*.exe
+*.obj
+/poisson_seq
+/poisson_omp
+/poisson_mpi
+/poisson_hyb
+/poisson_cuda

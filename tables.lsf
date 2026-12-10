@@ -1,0 +1,52 @@
+#!/bin/bash
+# Запуски для таблиц 1–3 одной задачей LSF, строго по очереди, чтобы они
+# не делили узел друг с другом. 20 слотов = весь узел (2 процессора POWER8
+# по 10 ядер, 8 аппаратных потоков на ядро). Узел задан явно: все времена в
+# таблицах должны быть с одного узла, а polus-c3 в одном из прогонов считал
+# всё вдвое медленнее c4. MPI на 32 процессах на один узел не помещается —
+# он в mpi32.lsf.
+# Каждый запуск повторяется трижды, в таблицы идёт наименьшее время.
+# Процессы MPI закреплены каждый за своим ядром, процессы гибрида — каждый
+# за своими ядрами, и поровну разложены по двум процессорам.
+#   bsub < tables.lsf
+# Результаты: grep -Eh '^(threads|procs)=' tables.*.out
+#BSUB -J tables
+#BSUB -n 20
+#BSUB -R "span[hosts=1]"
+#BSUB -m polus-c4-ib.bmc.hpc.cs.msu.ru
+#BSUB -W 00:15
+#BSUB -o tables.%J.out
+#BSUB -e tables.%J.err
+
+source /polusfs/setenv/setup.SMPI || exit 1
+set -e
+
+run3() { for r in 1 2 3; do "$@"; done; }
+
+# последовательная версия — база для ускорения
+printf '%s\n' '[seq]'
+run3 ./poisson_seq 400 600
+run3 ./poisson_seq 800 1200
+
+# таблица 1: OpenMP
+printf '%s\n' '[omp]'
+for t in 2 4 8 16; do run3 env OMP_NUM_THREADS=$t ./poisson_omp 400 600; done
+for t in 4 8 16 32; do run3 env OMP_NUM_THREADS=$t ./poisson_omp 800 1200; done
+
+# таблица 2: MPI, по одному ядру на процесс
+printf '%s\n' '[mpi]'
+for p in 2 4 8 16; do
+    run3 env OMP_NUM_THREADS=1 mpiexec -n $p --map-by socket:PE=1 --bind-to core ./poisson_mpi 400 600
+done
+for p in 4 8 16; do
+    run3 env OMP_NUM_THREADS=1 mpiexec -n $p --map-by socket:PE=1 --bind-to core ./poisson_mpi 800 1200
+done
+
+# таблица 3: MPI+OpenMP, каждому из P процессов — min(T, 20/P) своих ядер
+printf '%s\n' '[hyb]'
+hyb() {  # hyb P T M N
+    local pe=$(( $2 < 20 / $1 ? $2 : 20 / $1 ))
+    run3 env OMP_NUM_THREADS=$2 mpiexec -n $1 --map-by socket:PE=$pe --bind-to core ./poisson_hyb $3 $4
+}
+for t in 1 2 4 8; do hyb 2 $t 400 600; done
+for t in 1 2 4 8; do hyb 4 $t 800 1200; done

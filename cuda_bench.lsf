@@ -1,0 +1,41 @@
+#!/bin/bash
+#BSUB -J cuda-bench
+#BSUB -n 20
+#BSUB -R "span[hosts=1]"
+#BSUB -m polus-c4-ib.bmc.hpc.cs.msu.ru
+#BSUB -W 00:30
+#BSUB -o cuda-bench.%J.out
+#BSUB -e cuda-bench.%J.err
+
+source /polusfs/setenv/setup.SMPI || exit 1
+set -e
+export LC_ALL=C OMP_DYNAMIC=false POISSON_PROFILE=1
+export POISSON_MAX_ITERS="${POISSON_MAX_ITERS:-10}"
+
+M="${POISSON_GRID_M:-18000}"
+N="${POISSON_GRID_N:-18000}"
+repeats="${POISSON_REPEATS:-3}"
+group="${POISSON_BENCH_GROUP:-cpu}"
+printf 'benchmark_group=%s host=%s job=%s repeats=%s\n' "$group" "$(hostname)" "${LSB_JOBID:?}" "$repeats"
+
+repeat() {
+    local run
+    for ((run = 1; run <= repeats; run++)); do "$@"; done
+}
+
+case "$group" in
+    cpu)
+        repeat ./poisson_seq "$M" "$N"
+        repeat env OMP_NUM_THREADS=160 ./poisson_omp "$M" "$N"
+        repeat env OMP_NUM_THREADS=1 mpiexec -n 20 --map-by socket:PE=1 --bind-to core ./poisson_mpi "$M" "$N"
+        repeat env OMP_NUM_THREADS=8 mpiexec -n 20 --map-by socket:PE=1 --bind-to core ./poisson_hyb "$M" "$N"
+        ;;
+    gpu)
+        repeat mpiexec -n 1 --map-by socket:PE=1 --bind-to core ./poisson_cuda "$M" "$N"
+        repeat mpiexec -n 2 --map-by socket:PE=1 --bind-to core ./poisson_cuda "$M" "$N"
+        ;;
+    *)
+        printf '%s\n' 'POISSON_BENCH_GROUP must be cpu or gpu' >&2
+        exit 1
+        ;;
+esac
