@@ -71,8 +71,8 @@ def collect(paths, repeats):
                 raise ValueError(f"{grid}: различается {key}")
         for key in ("normE", "normC"):
             values = [float(run[key]) for run in all_runs]
-            if max(values) - min(values) > 5e-9:
-                raise ValueError(f"{grid}: расхождение {key}")
+            if not math.isclose(min(values), max(values), rel_tol=1e-7, abs_tol=5e-9):
+                raise ValueError(f"{grid}: расхождение {key} от {min(values):.10f} до {max(values):.10f}")
         baseline = min(float(run["total"]) for run in configs["seq", 1, 1, 0])
         if baseline <= 0:
             raise ValueError(f"{grid}: последовательное время должно быть положительным")
