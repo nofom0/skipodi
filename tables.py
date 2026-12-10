@@ -107,6 +107,9 @@ def plot(best, panels, path):
                              sharey=True, squeeze=False, facecolor=SURFACE)
     axes = axes[0]
     ticks = [1, 2, 4, 8, 16, 32]
+    sections = {section for section, _, _ in panels}
+    min_speedup = min(best[("seq", 1, 1) + key[3:]][0] / time
+                     for key, (time, _) in best.items() if key[0] in sections)
     for ax, (section, title, xlabel) in zip(axes, panels):
         ax.set_facecolor(SURFACE)
         ax.plot([1, 32], [1, 32], color=MUTED, linewidth=1, linestyle=(0, (4, 3)), label="идеальное")
@@ -127,7 +130,7 @@ def plot(best, panels, path):
         ax.set_yticks(ticks)
         ax.set_yticklabels(ticks)
         ax.set_xlim(1.6, 48)
-        ax.set_ylim(1.6, 40)
+        ax.set_ylim(min(1.6, 0.8 * min_speedup), 40)
         ax.grid(True, color=GRID, linewidth=0.6)
         ax.set_axisbelow(True)
         for side in ("top", "right"):
