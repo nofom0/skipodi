@@ -28,7 +28,7 @@ poisson_hyb: poisson_mpi.cpp problem.h profile.h domain.h
 	$(MPICXX) $(CXXFLAGS) $(OMPFLAGS) -o $@ poisson_mpi.cpp
 
 poisson_cuda: poisson_cuda.cu problem.h profile.h domain.h
-	$(NVCC) $(CUDAFLAGS) -arch=$(ARCH) -ccbin=$(HOST_COMP) -DOMPI_SKIP_MPICXX -o $@ poisson_cuda.cu -lstdc++
+	$(NVCC) $(CUDAFLAGS) -arch=$(ARCH) -ccbin=$(HOST_COMP) -DOMPI_SKIP_MPICXX -o $@ poisson_cuda.cu -lstdc++ -lm
 
 clean:
 	rm -f poisson_seq poisson_omp poisson_mpi poisson_hyb poisson_cuda
