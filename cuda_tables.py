@@ -130,8 +130,8 @@ def write_report(path, grids, best):
         stream.write(r"""
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{mpi_cuda_speedup.png}
-  \caption{Ускорение и эффективность относительно последовательной версии}
+  \includegraphics[width=0.88\textwidth]{mpi_cuda_speedup.png}
+  \caption{Ускорение и эффективность относительно последовательной версии. Вертикальные оси логарифмические}
 \end{figure}
 """)
 
@@ -147,6 +147,7 @@ def plot(path, best):
             ax.plot(range(len(rows)), [row[key] for row in rows], marker="o", label=f"{m}×{n}")
         ax.set_xticks(range(len(CONFIGS)), CONFIGS.values(), rotation=28, ha="right")
         ax.set_ylabel(title)
+        ax.set_yscale("log")
         ax.grid(axis="y", alpha=0.35)
         ax.legend()
     fig.tight_layout()

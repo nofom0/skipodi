@@ -1,5 +1,12 @@
-\newcommand{\reportstage}{Итоговый отчёт. OpenMP, MPI и CUDA}
-\newcommand{\reportdate}{\today}
+\newcommand{\reportstage}{Итоговый отчёт. OpenMP, MPI и MPI+CUDA}
+\newcommand{\reportauthor}{Зубков Даниил Константинович, группа 616}
+\newcommand{\reportdate}{14 декабря 2026 г.}
 \newcommand{\mpiCUDASupplement}{\input{report_mpi_cuda_section.tex}}
+\newcommand{\mpiCUDAConclusion}{%
+  Версия MPI+CUDA прошла контроль до сходимости на одном и двух GPU.
+  На двух GPU серия из 13 итераций выполнена быстрее MPI+OpenMP
+  с 20 процессами по 8 нитей в 7.67 раза на сетке $16000\times16000$
+  и в 7.93 раза на $18000\times18000$.
+}
 \AtBeginDocument{\graphicspath{{report_stage3/}}}
 \input{report_stage3/main.tex}

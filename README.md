@@ -85,7 +85,12 @@ python -X utf8 cuda_tables.py cuda-bench.111.out cuda-bench.112.out
 Замените `111` и `112` фактическими Job ID и добавьте журналы других сеток.
 Скрипт сохраняет все замеры в `mpi_cuda_runs.csv`, минимумы и фазовые
 времена в `mpi_cuda_best.csv`, графики в `mpi_cuda_speedup.png` и таблицы
-LaTeX в `cuda_results.tex`. [Итоговый отчёт](report_mpi_cuda.tex)
-собирается из корня проекта в pdfLaTeX. Его раздел MPI+CUDA подхватывает
-таблицы и графики из свежих журналов. Базовые результаты этапов 1–3
-приведены в [отчёте этапа 3](report_stage3.pdf).
+LaTeX в `cuda_results.tex`. CSV [всех 36 замеров](mpi-cuda-1653351/mpi_cuda_runs.csv)
+и [сводка по минимумам](mpi-cuda-1653351/mpi_cuda_best.csv) относятся к
+итоговой серии от 10 декабря 2026 года.
+
+[Итоговый отчёт MPI+CUDA](report_mpi_cuda.pdf) включает результаты этапов
+1–3, проверку на одном и двух GPU и измерения на двух больших сетках.
+[Исходник отчёта](report_mpi_cuda.tex) собирается из корня проекта в pdfLaTeX
+и использует `cuda_results.tex` и `mpi_cuda_speedup.png` из той же папки.
+Отдельно доступен [отчёт этапа 3](report_stage3.pdf).

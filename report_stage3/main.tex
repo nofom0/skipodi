@@ -22,9 +22,10 @@
 
 \providecommand{\reportstage}{Итоговый отчёт по этапу 3}
 \providecommand{\reportdate}{10 декабря 2026 г.}
+\providecommand{\reportauthor}{Фамилия Имя Отчество, группа \underline{\hspace{1.5cm}}}
 \title{\reportstage\\[4pt]
 \large Задание 1 по курсу <<Суперкомпьютерное моделирование и технологии>>, вариант 8}
-\author{Фамилия Имя Отчество, группа \underline{\hspace{1.5cm}}}
+\author{\reportauthor}
 \date{\reportdate}
 
 \begin{document}
@@ -442,6 +443,10 @@ MPI-реализация находится в \texttt{poisson\_mpi.cpp}. Сет
 Для варианта 8 реализованы последовательная, OpenMP-, MPI- и гибридная версии метода сопряжённых градиентов. На всех проверенных сетках число итераций и нормы параллельных решений совпали с последовательной версией в приведённой точности.
 
 Лучшие ускорения гибрида в полной серии составили 13.26 на $400\times600$ при $2\times8$ и 18.70 на $800\times1200$ при $4\times8$. Для MPI на 32 процессах время заметно менялось от серии к серии. Проверка подтвердила совпадение числа итераций и норм во всех запусках.
+
+\ifdefined\mpiCUDAConclusion
+  \mpiCUDAConclusion
+\fi
 
 \begin{thebibliography}{9}
 \bibitem{assignment}
