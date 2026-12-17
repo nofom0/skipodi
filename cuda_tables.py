@@ -96,8 +96,8 @@ def write_csv(path, rows, columns):
 
 
 def write_report(path, grids, best):
-    def table(stream, header, rows, caption):
-        stream.write("\\begin{table}[H]\n\\centering\\small\n")
+    def table(stream, header, rows, caption, style=r"\small"):
+        stream.write(f"\\begin{{table}}[H]\n\\centering{style}\n")
         stream.write(f"\\begin{{tabular}}{{l{'r' * (len(header) - 1)}}}\n\\toprule\n")
         stream.write(" & ".join(header) + r" \\" + "\n\\midrule\n")
         for row in rows:
@@ -118,15 +118,6 @@ def write_report(path, grids, best):
                   [(mode, row["iters"], f"{float(row['total']):.4f}", f"{row['speedup']:.2f}",
                     f"{row['efficiency']:.3f}") for mode, row in zip(modes, rows)],
                   f"Время, ускорение и эффективность для сетки {grid}")
-            for caption, keys, labels in (
-                ("Вычислительные фазы", ("setup", "init", "apply", "update", "direction", "norms", "cleanup"),
-                 ("Старт", "Коэф.", "Ap", "w, r, z", "p", "Нормы", "Конец")),
-                ("Передачи, редукции и обмены", ("pack", "reduce", "d2h", "h2d", "halo", "collective", "mpi_finalize"),
-                 ("Упак.", "Ред. GPU", "D2H", "H2D", "MPI границы", "MPI колл.", "MPI фин.")),
-            ):
-                table(stream, ("Режим", *labels),
-                      [(mode, *(f"{float(row[key]):.4f}" for key in keys)) for mode, row in zip(modes, rows)],
-                      f"{caption} для сетки {grid}, с")
         stream.write(r"""
 \begin{figure}[H]
   \centering
@@ -134,6 +125,23 @@ def write_report(path, grids, best):
   \caption{Ускорение и эффективность относительно последовательной версии. Вертикальные оси логарифмические}
 \end{figure}
 """)
+        stream.write("\n\\clearpage\n\\subsection{Фазовые времена всех запусков}\n")
+        for (m, n), configs in sorted(grids.items()):
+            grid = rf"${m}\times{n}$"
+            for caption, keys, labels in (
+                ("Вычислительные фазы", ("setup", "init", "apply", "update", "direction", "norms", "cleanup"),
+                 ("Старт", "Коэф.", "Ap", "w, r, z", "p", "Нормы", "Конец")),
+                ("Передачи, редукции и обмены", ("pack", "reduce", "d2h", "h2d", "halo", "collective", "mpi_finalize"),
+                 ("Упак.", "Ред. GPU", "D2H", "H2D", "Границы", "Колл.", "Фин.")),
+            ):
+                table(stream, ("Режим", "№", "Полное", *labels),
+                      [(mode.replace("×", r"\texttimes{}"), str(index),
+                        *(f"{float(run[key]):.6f}" for key in ("total", *keys)))
+                       for config, mode in CONFIGS.items()
+                       for index, run in enumerate(configs[config], start=1)],
+                      f"{caption} всех повторов для сетки {grid}, с",
+                      style=r"\small\setlength{\tabcolsep}{2pt}")
+            stream.write("\\clearpage\n")
 
 
 def plot(path, best):
